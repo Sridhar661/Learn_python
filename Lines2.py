@@ -1,13 +1,11 @@
-import qrcode
+from collections import Counter
+import re
 
 
-data = input("Enter the URL of your website:  ")
-filname = input("Enter the file name:  ")
+def word_frequencies(text: str) -> dict[str, int]:
+  words = re.findall(r"\b[a-z0-9']+\b", text.lower())
+  return dict(Counter(words).most_common())
 
 
-if not (filname.endswith(".png")):
-    filname += ".png"
-
-
-img = qrcode.make(data)
-img.save(filname)    
+sample = "Python is fast, readable, and fun. Writing clean Python makes debugging easier."
+print(word_frequencies(sample))
